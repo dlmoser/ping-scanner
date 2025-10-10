@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ping Scanner - Network Monitoring Made Simple</title>
+    <link rel="stylesheet" href="ping_scanner.css">
+</head>
+
+<body>
+
+    <template id="laptop-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-laptop-icon lucide-laptop">
+            <path
+                d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" />
+            <path d="M20.054 15.987H3.946" />
+        </svg>
+    </template>
+
+
+    <template id="house-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-house-icon lucide-house">
+            <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+            <path
+                d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        </svg>
+    </template>
+
+    <template id="gear-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-cog-icon lucide-cog">
+            <path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" />
+            <path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
+            <path d="M12 2v2" />
+            <path d="M12 22v-2" />
+            <path d="m17 20.66-1-1.73" />
+            <path d="M11 10.27 7 3.34" />
+            <path d="m20.66 17-1.73-1" />
+            <path d="m3.34 7 1.73 1" />
+            <path d="M14 12h8" />
+            <path d="M2 12h2" />
+            <path d="m20.66 7-1.73 1" />
+            <path d="m3.34 17 1.73-1" />
+            <path d="m17 3.34-1 1.73" />
+            <path d="m11 13.73-4 6.93" />
+        </svg>
+    </template>
+
+    <template id="network-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-network-icon lucide-network">
+            <rect x="16" y="16" width="6" height="6" rx="1" />
+            <rect x="2" y="16" width="6" height="6" rx="1" />
+            <rect x="9" y="2" width="6" height="6" rx="1" />
+            <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+            <path d="M12 12V8" />
+        </svg>
+    </template>
+
+    <template id="export-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-upload-icon lucide-upload">
+            <path d="M12 3v12" />
+            <path d="m17 8-5-5-5 5" />
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        </svg>
+    </template>
+
+    <template id="search-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-search-icon lucide-search">
+            <path d="m21 21-4.34-4.34" />
+            <circle cx="11" cy="11" r="8" />
+        </svg>
+    </template>
+
+    <template id="zap-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-zap-icon lucide-zap">
+            <path
+                d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+        </svg>
+    </template>
+
+    <template id="activity-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-activity-icon lucide-activity">
+            <path
+                d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+        </svg>
+    </template>
+
+    <template id="radar-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-radar-icon lucide-radar">
+            <path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" />
+            <path d="M4 6h.01" />
+            <path d="M2.29 9.62A10 10 0 1 0 21.31 8.35" />
+            <path d="M16.24 7.76A6 6 0 1 0 8.23 16.67" />
+            <path d="M12 18h.01" />
+            <path d="M17.99 11.66A6 6 0 0 1 15.77 16.67" />
+            <circle cx="12" cy="12" r="2" />
+            <path d="m13.41 10.59 5.66-5.66" />
+        </svg>
+    </template>
+
+
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="assets/ping_scanner_logo_512x512.png" alt="Ping Scanner Logo">
+            </div>
+            <!-- <div class="logo">
+                <div
+                    style="width: 80px; height: 80px; background: linear-gradient(45deg, #495057, #6c757d); border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative;">
+                
+                    <div style="position: relative; width: 50px; height: 50px;">
+
+                        <div
+                            style="position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; background: white; border-radius: 50%; transform: translate(-50%, -50%);">
+                        </div>
+
+       
+                        <div
+                            style="position: absolute; top: 10%; left: 50%; width: 6px; height: 6px; background: white; border-radius: 50%; transform: translate(-50%, -50%);">
+                        </div>
+                        <div
+                            style="position: absolute; top: 90%; left: 50%; width: 6px; height: 6px; background: white; border-radius: 50%; transform: translate(-50%, -50%);">
+                        </div>
+                        <div
+                            style="position: absolute; top: 50%; left: 10%; width: 6px; height: 6px; background: white; border-radius: 50%; transform: translate(-50%, -50%);">
+                        </div>
+                        <div
+                            style="position: absolute; top: 50%; left: 90%; width: 6px; height: 6px; background: white; border-radius: 50%; transform: translate(-50%, -50%);">
+                        </div>
+
+                    
+                        <div
+                            style="position: absolute; top: 25%; left: 25%; width: 5px; height: 5px; background: white; border-radius: 50%; transform: translate(-50%, -50%);">
+                        </div>
+                        <div
+                            style="position: absolute; top: 25%; left: 75%; width: 5px; height: 5px; background: white; border-radius: 50%; transform: translate(-50%, -50%);">
+                        </div>
+                        <div
+                            style="position: absolute; top: 75%; left: 25%; width: 5px; height: 5px; background: white; border-radius: 50%; transform: translate(-50%, -50%);">
+                        </div>
+                        <div
+                            style="position: absolute; top: 75%; left: 75%; width: 5px; height: 5px; background: white; border-radius: 50%; transform: translate(-50%, -50%);">
+                        </div>
+
+                   
+                        <div
+                            style="position: absolute; top: 50%; left: 50%; width: 1px; height: 20px; background: rgba(255,255,255,0.6); transform: translate(-50%, -50%) rotate(0deg);">
+                        </div>
+                        <div
+                            style="position: absolute; top: 50%; left: 50%; width: 1px; height: 20px; background: rgba(255,255,255,0.6); transform: translate(-50%, -50%) rotate(90deg);">
+                        </div>
+                        <div
+                            style="position: absolute; top: 50%; left: 50%; width: 1px; height: 16px; background: rgba(255,255,255,0.4); transform: translate(-50%, -50%) rotate(45deg);">
+                        </div>
+                        <div
+                            style="position: absolute; top: 50%; left: 50%; width: 1px; height: 16px; background: rgba(255,255,255,0.4); transform: translate(-50%, -50%) rotate(-45deg);">
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+            <h1>Ping Scanner</h1>
+            <p class="subtitle">Lightweight network monitoring right from your macOS menu bar. Scan, ping, and monitor
+                your devices with instant visibility.</p>
+            <button class="cta-button" onclick="alert('Download coming soon!')">Download for macOS</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="features">
+                <div class="feature">
+                    <span class="feature-icon">
+                        <div class="radar-icon-holder icon-holder-main"></div>
+                    </span>
+                    <h3>Network Discovery</h3>
+                    <p>Scan your local network on-demand to discover all active IP devices. Perfect for identifying new
+                        devices or troubleshooting connectivity issues.</p>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">
+                        <div class="activity-icon-holder icon-holder-main"></div>
+                    </span>
+                    <h3>Live Device Monitoring</h3>
+                    <p>Pin your favorite devices and monitor their status with real-time latency measurements. Keep tabs
+                        on routers, printers, and smart devices.</p>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">
+                        <div class="laptop-icon-holder icon-holder-main"></div>
+                    </span>
+                    <h3>Export and Import</h3>
+                    <p>Export and import your favorite network devices for easy backup, sharing, or migration between
+                        different machines and setups.</p>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">
+                        <div class="zap-icon-holder icon-holder-main"></div>
+                    </span>
+                    <h3>Menu Bar Convenience</h3>
+                    <p>Access everything instantly from your menu bar. No dock clutter, no window management – just
+                        quick, glanceable network status.</p>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">
+                        <div class="search-icon-holder icon-holder-main"></div>
+                    </span>
+                    <h3>TCP Port Scanning <span class="pro-feature">(Pro Feature)</span></h3>
+                    <p>Scan devices for open ports to verify available services and network security.</p>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">
+                        <div class="network-icon-holder icon-holder-main"></div>
+                    </span>
+                    <h3>IPv6 Discovery <span class="pro-feature">(Pro Feature)</span></h3>
+                    <p>View discovered IPv6 addresses directly in the detailed Info View.</p>
+                </div></span>
+
+
+            </section>
+
+            <section class="screenshot-section">
+                <div class="screenshot-content">
+                    <div class="screenshot-container">
+                        <img src="assets/interface_01.png" alt="Ping Scanner Interface" class="screenshot" />
+                    </div>
+                    <div class="screenshot-text">
+                        <h2>Clean, Focused Interface</h2>
+                        <p>Experience network monitoring without the clutter. Our streamlined menu bar interface puts
+                            essential information at your fingertips while staying completely out of your way.</p>
+                        <p>The vertical layout maximizes space efficiency, showing more devices and status information
+                            in a compact, scannable format that works perfectly within the macOS menu bar constraints.
+                        </p>
+                        <ul class="feature-highlights">
+                            <li>Instant device status with color-coded indicators</li>
+                            <li>Real-time latency measurements and trends</li>
+                            <li>Quick scan functionality with one-click access</li>
+                            <li>Persistent favorites for your most important devices</li>
+                            <li>Minimal resource usage with maximum visibility</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+
+            <section class="audience">
+                <h2>Built for Network Professionals</h2>
+                <p>Whether you're debugging connectivity issues, monitoring home automation, or keeping tabs on critical
+                    infrastructure, Ping Scanner gives you the visibility you need.</p>
+                <div class="audience-list">
+                    <div class="audience-item">
+                        <div class="laptop-icon-holder icon-holder"></div> Developer
+                    </div>
+                    <div class="audience-item">
+                        <div class="house-icon-holder icon-holder"></div> Home Network Enthusiasts
+                    </div>
+                    <div class="audience-item">
+                        <div class="gear-icon-holder icon-holder"></div> IT Administrators
+                    </div>
+                    <div class="audience-item">
+                        <div class="network-icon-holder icon-holder"></div> Network Engineers
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Ping Scanner. Designed for macOS professionals who value simplicity and efficiency.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Add some subtle animations
+        document.addEventListener('DOMContentLoaded', function () {
+            const features = document.querySelectorAll('.feature');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            features.forEach(feature => {
+                feature.style.opacity = '0';
+                feature.style.transform = 'translateY(20px)';
+                feature.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(feature);
+            });
+        });
+
+
+    </script>
+
+    <script>
+        document.querySelectorAll('.laptop-icon-holder').forEach(el => {
+            el.appendChild(document.getElementById('laptop-icon').content.cloneNode(true));
+        });
+        document.querySelectorAll('.house-icon-holder').forEach(el => {
+            el.appendChild(document.getElementById('house-icon').content.cloneNode(true));
+        });
+        document.querySelectorAll('.gear-icon-holder').forEach(el => {
+            el.appendChild(document.getElementById('gear-icon').content.cloneNode(true));
+        });
+        document.querySelectorAll('.network-icon-holder').forEach(el => {
+            el.appendChild(document.getElementById('network-icon').content.cloneNode(true));
+        });
+        document.querySelectorAll('.export-icon-holder').forEach(el => {
+            el.appendChild(document.getElementById('export-icon').content.cloneNode(true));
+        });
+        document.querySelectorAll('.search-icon-holder').forEach(el => {
+            el.appendChild(document.getElementById('search-icon').content.cloneNode(true));
+        });
+        document.querySelectorAll('.activity-icon-holder').forEach(el => {
+            el.appendChild(document.getElementById('activity-icon').content.cloneNode(true));
+        });
+        document.querySelectorAll('.zap-icon-holder').forEach(el => {
+            el.appendChild(document.getElementById('zap-icon').content.cloneNode(true));
+        });
+        document.querySelectorAll('.radar-icon-holder').forEach(el => {
+            el.appendChild(document.getElementById('radar-icon').content.cloneNode(true));
+        });
+    </script>
+</body>
+
+</html>

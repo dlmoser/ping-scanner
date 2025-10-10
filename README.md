@@ -18,7 +18,6 @@ Scan, ping, and monitor your local network with a clean, focused interface that 
 ## ✨ Features
 
 - 🔍 **Network Discovery** — Instantly scan your local network to detect all active devices and their IP addresses  
-- ⭐ **Favorite Devices** — Add frequently used devices to your Favorites list for quick access and continuous monitoring  
 - 📊 **Live Device Monitoring** — Track real-time status, latency, and connection quality of your favorite devices  
 - ⚡ **Menu Bar Convenience** — Access scans, device lists, and monitoring tools directly from your menu bar — no dock clutter  
 - ⬆️ **Export / Import** — Back up or share your favorite device configurations with ease  
